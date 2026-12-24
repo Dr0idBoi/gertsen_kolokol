@@ -6,8 +6,12 @@ try{
  const errors=[]
  page.on('pageerror',err=>errors.push(err.message))
  page.setDefaultTimeout(4000)
- await page.goto('http://localhost:5173/')
+ page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())})
+ await page.goto(process.env.REPORT_URL || 'http://localhost:5173/')
+ await page.waitForSelector('#chapter1',{state:'attached'})
  await page.evaluate(()=>document.fonts.ready)
+ assert(await page.evaluate(()=>getComputedStyle(document.querySelector('header')).display==='flex' &&
+  [...document.querySelectorAll('.cuttings img')].every(img=>img.naturalWidth>0)))
  for(const width of [320,390,720,768,1280,1920]){
   await page.setViewportSize({width,height:800})
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Overflow at '+width)

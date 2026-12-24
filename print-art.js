@@ -1,4 +1,4 @@
-import {illustrate} from './scenes'
+import {illustrate} from './scenes.js'
 
 // Simulate the dots of a two-colour newsprint screen.
 export function pressPhoto(){

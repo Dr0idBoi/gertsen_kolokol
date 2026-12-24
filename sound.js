@@ -9,7 +9,7 @@ for(const [id,file,volume] of [
  ['paper0','paper1.ogg',.38],['paper1','paper2.ogg',.7]
 ]){
  const pool=Array.from({length:id==='key'?4:1},()=>{
-  const sound=new Audio('/sounds/'+file)
+  const sound=new Audio(new URL(`./public/sounds/${file}`,import.meta.url).href)
   sound.volume=volume
   sound.onended=()=>playing.delete(sound)
   return sound

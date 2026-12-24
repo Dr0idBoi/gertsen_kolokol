@@ -1,5 +1,5 @@
-import {routeMap} from './routes'
-import {play} from './sound'
+import {routeMap} from './routes.js'
+import {play} from './sound.js'
 export function workshop(){
  const $=s=>document.querySelector(s)
  function task(year,title,help,html){

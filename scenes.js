@@ -1,4 +1,4 @@
-import {details} from './details'
+import {details} from './details.js'
 // Each frame is drawn on a 240 by 96 pixel grid. Scroll advances the scene.
 export function illustrate(canvas,year,frame){
  const ctx=canvas.getContext('2d')

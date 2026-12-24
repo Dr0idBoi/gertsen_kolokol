@@ -34,7 +34,7 @@ figure .archival{aspect-ratio:2.12;height:auto;object-position:50% 23%;mix-blend
 .scanActions :hover{text-decoration:underline}
 .paths{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 18px;gap:4px}
 .paths button{margin:0;box-shadow:none;padding:9px 3px;font-size:13px}
-.atlas{position:relative;background:#8ba3a0 url(/archive/land.svg) center/100% 100% no-repeat;border:3px solid #4d4031;box-shadow:3px 4px #84745d;margin-bottom:16px}
+.atlas{position:relative;background:#8ba3a0 url(./public/archive/land.svg) center/100% 100% no-repeat;border:3px solid #4d4031;box-shadow:3px 4px #84745d;margin-bottom:16px}
 .atlas:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#4739201c 1px,transparent 1px),linear-gradient(#4739201c 1px,transparent 1px);background-size:10% 12.5%;pointer-events:none}
 .atlas svg{display:block;width:100%;font-size:21px;fill:#514736}
 .atlas .track{fill:none;stroke:#99251e;stroke-width:6;stroke-dasharray:10 6}

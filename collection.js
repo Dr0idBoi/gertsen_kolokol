@@ -1,4 +1,4 @@
-import {play} from './sound'
+import {play} from './sound.js'
 export const collection={
  herzen:['Александр Герцен','Фотограф Сергей Левицкий · 1860-е','Gertsen_1860x_by_Levitsky.jpg'],
  nikolay:['Николай Огарёв','Портрет молодого Огарёва · автор неизвестен','Nikolay_Ogarev.jpg'],
@@ -26,7 +26,7 @@ export function installGallery(viewer,scenes,enlarged,animate){
   const [title,note,file]=collection[key]
   viewer.classList.add('scanning')
   bar.querySelector('strong').textContent=title+' · '+note
-  full.src='/archive/'+key+'.jpg'
+  full.src=new URL(`./public/archive/${key}.jpg`,import.meta.url).href
   full.alt=title
   source.href='https://commons.wikimedia.org/wiki/File:'+file
   viewer.showModal()
@@ -53,7 +53,7 @@ export function installGallery(viewer,scenes,enlarged,animate){
    canvas.hidden=!!item
    img.hidden=!item
    if(item){
-    img.src='/archive/'+key+'.jpg'
+    img.src=new URL(`./public/archive/${key}.jpg`,import.meta.url).href
     img.alt=item[0]
     img.dataset.key=key
    }

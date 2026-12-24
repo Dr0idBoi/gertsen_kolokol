@@ -1,11 +1,3 @@
-const icons=[
- ['....####....','...######...','....####....','.....##.....','.....##.....','..########..','.##########.','............','.##########.'],
- ['.........##.','........###.','.......###..','......###...','.....###....','....###.....','...###......','...##.......','..#..######.'],
- ['.##########.','............','.######.###.','............','############','############','............','.###.######.'],
- ['..########..','..#......#..','..#.####.#..','..########..','.##########.','##.#.#.#.###','###.#.#.#.##','##..####..##','############'],
- ['.####.......','######......','############','#..........#','#..######..#','#..........#','#..........#','#..........#','############'],
- ['..##########','..#........#','###.######.#','#.#........#','#.#.##.###.#','#.#.##.....#','#.#....###.#','#.#........#','############']
-]
 export function motion(chapters,reduced){
  const pause=document.querySelector('#pause')
  const root=document.documentElement
@@ -25,14 +17,6 @@ export function motion(chapters,reduced){
   sync()
  }
  reduced.addEventListener('change',sync)
- document.querySelectorAll('.job').forEach((a,i)=>{
-  const canvas=document.createElement('canvas')
-  canvas.width=12;canvas.height=9;canvas.ariaHidden='true'
-  const pen=canvas.getContext('2d')
-  pen.fillStyle='#ffedc8'
-  icons[i].forEach((row,y)=>[...row].forEach((p,x)=>{if(p==='#')pen.fillRect(x,y,1,1)}))
-  a.prepend(canvas)
- })
  const curtain=document.createElement('div')
  curtain.className='shutter'
  curtain.ariaHidden='true'

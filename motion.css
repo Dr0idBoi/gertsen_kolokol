@@ -85,7 +85,6 @@ article:focus{outline:none}
 
 #title{margin-top:.28em;margin-bottom:0}
 @media(min-width:721px){.intro p{max-width:40vw}}
-#chapter5 .reading>p:nth-child(4){font-style:italic;border-left:4px solid var(--red);padding:.5em 1em;color:#77251b}
 .places{display:flex;justify-content:space-between;font:700 clamp(12px,1vw,16px) 'IBM Plex Mono'}
 .road{position:relative;margin:32px 12px;border-top:3px dashed #9f7050}
 .road span{position:absolute;top:0;transform:translate(-50%,-55%);font:32px Arial;background:#f8edcf;color:#8b2a1c;transition:left .28s steps(7)}

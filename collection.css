@@ -12,8 +12,6 @@
 .cuttings [data-key=editors]:before{content:'';position:absolute;top:-4%;left:32%;width:35%;height:10%;background:#c9af7cde;transform:rotate(3deg);z-index:1}
 .cuttings span{font-size:clamp(10px,1vw,18px);display:block;text-align:center;padding-top:1%}
 .cuttings button:hover,.cuttings button:focus-visible{z-index:2;transform:rotate(-2deg) translateY(-4px)}
-.changeCover{position:absolute;bottom:3%;left:7.6%;padding:9px 16px;background:#282323;color:#ffe4b9;border:2px solid #bf9965;font-size:14px;z-index:1}
-.changeCover:hover{color:#ff8268}
 .collage .intro{top:16%}
 figure [hidden]{display:none}
 figure .archival{aspect-ratio:2.12;height:auto;object-position:50% 23%;mix-blend-mode:normal;cursor:zoom-in}
@@ -54,7 +52,6 @@ figure .archival{aspect-ratio:2.12;height:auto;object-position:50% 23%;mix-blend
  .collage:before{inset:2% 3%;border-width:3px}
  .cuttings{top:auto;bottom:1%;width:min(76%,340px);right:10%;height:47%}
  .cuttings [data-key=editors]{width:77%;left:2%;padding-bottom:22px}
- .changeCover{font-size:11px;left:auto;right:4%;bottom:2.5%;padding:8px}
  .paths{grid-template-columns:1fr 1fr}
  .viewer .bar strong{font-size:12px}
  .scanActions{font-size:12px}

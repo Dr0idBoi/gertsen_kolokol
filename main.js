@@ -1,16 +1,12 @@
+import {passage,panoramas} from './panorama.js'
 import {installGallery,credits} from './collection.js'
 import {routeSources} from './routes.js'
-import {references,chapters,captions,jobs} from './report.js'
+import {references,chapters,jobs} from './report.js'
 import {pressPhoto} from './print-art.js'
-import {portraits} from './portraits.js'
 import {motion} from './motion.js'
-import {street} from './street.js'
 import {play} from './sound.js'
-import {illustrate} from './scenes.js'
 import {workshop} from './workshop.js'
-import {city} from './city.js'
 const $=s=>document.querySelector(s)
-city($('canvas'))
 const k=[102,108,120,112,120,108,102,102,102]
 const o=[60,126,102,102,102,102,102,126,60]
 const l=[30,62,54,54,54,54,54,102,102]
@@ -19,7 +15,11 @@ letters.forEach((rows,i)=>rows.forEach((bits,y)=>{
  for(let x=0;x<7;x++)if(bits & (64>>x))$('#title').innerHTML+='<rect x="'+(i*8+x)+'" y="'+y+'" width="1" height="1"/>'
 }))
 const sources=[
-...references,...routeSources,...credits,
+...references,...routeSources,
+['А. И. Герцен · собрание сочинений, том XVII','О предложении Огарёва выпускать «Колокол» · PDF','https://imwerden.de/pdf/herzen_ss_v_30_tt_tom_17_1959_text.pdf#page=86'],
+['Библиотека имени Горького','Первый номер «Полярной звезды» и его оформление','https://www.gorkilib.ru/events/165-let-nazad-vyshel-pervyy-nomer-almanakha-polyarnaya-zvezda'],
+['Российская национальная библиотека','Французское издание и русское прибавление','https://nlr.ru/res/inv/ukazat55/cat_show.php?rid=16970'],
+...credits,
 ['yottasounds · CC0','Клавиша пишущей машинки','https://freesound.org/people/yottasounds/sounds/380138/'],
 ['eddies2000 · CC0','Штамп, фрагмент записи','https://freesound.org/people/eddies2000/sounds/448474/'],
 ['Kenney RPG Audio · CC0','Шелест страниц, Book Flip 1 и 2','https://github.com/Boyquotes/kenney-rpg-audio-for-godot'],
@@ -31,61 +31,25 @@ chapters.forEach(([date,place,title,body,refs],i)=>{
  $('#story').insertAdjacentHTML('beforeend',`<article id="${id}"><div class="paper"><div class="folio">
  <div class="meta">Дело № 0${i+1} / ${place}<strong>${date}</strong></div>
  <h2>${title}</h2>
- <figure><canvas width="480" height="192" data-year="${date}" aria-label="${captions[i]}" role="img"></canvas><figcaption>${captions[i]}</figcaption></figure><a class="job" href="#task${date}">${jobs[i]} ↓</a></div><div class="reading">
+ <figure><figcaption></figcaption></figure><a class="job" href="#task${date}">${jobs[i]} ↓</a></div><div class="reading">
  <p>${body.split('\n\n').join('</p><p>')}</p>
  <aside id="task${date}"></aside>
  <div class="refs">${refs.map(ref).join('')}</div>
- ${i<5?`<a class="next" href="#chapter${i+2}"><span>Следующее дело · ${chapters[i+1][0]}<br><b>${chapters[i+1][2]}</b></span> ➜</a>`:'<a class="next" href="#top">Вернуться на обложку ↑</a>'}
- </div></div></article>`)
+ ${i<5?`<a class="next" href="#passage${i+1}"><span>Следующее дело · ${chapters[i+1][0]}<br><b>${chapters[i+1][2]}</b></span> ➜</a>`:'<a class="next" href="#top">Вернуться на обложку ↑</a>'}
+ </div></div></article>${i<5?passage(i):''}`)
 })
 workshop()
 pressPhoto()
-const faces=portraits()
-faces(0)
 const viewer=document.createElement('dialog')
 viewer.className='viewer'
-viewer.innerHTML='<div class="bar"><strong></strong><button aria-label="Закрыть">×</button></div><canvas width="480" height="192"></canvas>'
+viewer.innerHTML='<div class="bar"><strong></strong><button aria-label="Закрыть">×</button></div>'
 document.body.append(viewer)
 viewer.onclick=e=>{if(e.target===viewer||e.target.closest('.bar button'))viewer.close()}
-const enlarged=viewer.querySelector('canvas')
-const scenes=[...document.querySelectorAll('figure canvas')]
-
-const cover=$('.cover canvas')
-const streets=street(cover)
-streets(0)
-const cache=new Map()
-function coverMotion(){
- if(cover.parentElement.classList.contains("collage")||cover.getBoundingClientRect().bottom<0||viewer.open)return
- streets(reduced.matches?0:tick)
- const index=reduced.matches?0:Math.floor(tick/2)%24
- if(!cache.has(index)){
-  const scratch=document.createElement('canvas')
-  scratch.width=540;scratch.height=290
-  city(scratch,index*Math.PI/6)
-  cache.set(index,scratch.getContext('2d').getImageData(276,0,175,82))
- }
- cover.getContext('2d').putImageData(cache.get(index),276,0)
-}
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const paused=motion(chapters,reduced)
-let tick=0
-installGallery(viewer,scenes,enlarged,animate)
-scenes.push(enlarged)
-function animate(){
- for(const canvas of scenes){
-  if(viewer.open&&canvas!==enlarged)continue
-  const {top,height}=canvas.getBoundingClientRect()
-  if(!height||top>innerHeight || top+height<0)continue
-  const frame=reduced.matches?0:tick
-  if(canvas.frame!==frame){
-   illustrate(canvas,canvas.dataset.year,frame)
-   canvas.frame=frame
-  }
- }
-}
-setInterval(()=>{
- if(!document.hidden&&!paused()){tick++;coverMotion();animate();faces(tick)}
-},100)
+installGallery(viewer)
+const animate=panoramas(paused)
+document.querySelector('#pause').addEventListener('click',animate)
 const observer=new IntersectionObserver(entries=>{
  for(const item of entries)if(item.isIntersecting){
   item.target.classList.add('arrived')
@@ -94,7 +58,7 @@ const observer=new IntersectionObserver(entries=>{
 },{threshold:0.12})
 document.querySelectorAll('.folio,figure,aside,.reading,.next').forEach(el=>observer.observe(el))
 addEventListener('resize',animate)
-reduced.addEventListener('change',()=>{coverMotion();animate()})
+reduced.addEventListener('change',animate)
 document.fonts.ready.then(animate)
 const modal=$('dialog')
 document.querySelectorAll('[data-show]').forEach(btn=>btn.onclick=()=>{

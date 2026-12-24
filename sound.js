@@ -6,7 +6,7 @@ try{enabled=localStorage.getItem('bureau-audio')!=='off'}catch{}
 const samples={}
 for(const [id,file,volume] of [
  ['key','key.mp3',.28],['seal','seal.mp3',.65],
- ['paper0','paper1.ogg',.38],['paper1','paper2.ogg',.7]
+ ['paper0','paper1.ogg',.14],['paper1','paper2.ogg',.26]
 ]){
  const pool=Array.from({length:id==='key'?4:1},()=>{
   const sound=new Audio(new URL(`./public/sounds/${file}`,import.meta.url).href)

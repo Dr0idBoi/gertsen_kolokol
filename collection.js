@@ -10,7 +10,7 @@ export const collection={
 }
 export const credits=Object.values(collection).map(([title,note,file])=>[title,note+' · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:'+file])
 const albums=[['herzen','nikolay'],['star'],['bell','editors','nikolay'],['editors'],['court'],['ge','herzen']]
-export function installGallery(viewer,scenes,enlarged,animate){
+export function installGallery(viewer){
  const bar=viewer.querySelector('.bar')
  viewer.insertAdjacentHTML('beforeend','<div class="scanPane"><img alt=""></div><div class="scanActions"><button>Увеличить +</button><a target="_blank" rel="noopener">Первоисточник ↗</a></div>')
  const pane=viewer.querySelector('.scanPane'),full=pane.querySelector('img')
@@ -32,69 +32,40 @@ export function installGallery(viewer,scenes,enlarged,animate){
   viewer.showModal()
   magnify(false)
  }
- scenes.forEach((canvas,i)=>{
-  const frame=canvas.parentElement,caption=frame.querySelector('figcaption')
-  const original=caption.textContent
+ document.querySelectorAll('figure').forEach((frame,i)=>{
+  const caption=frame.querySelector('figcaption')
   const picker=document.createElement('div')
   picker.className='album'
   const img=document.createElement('img')
   img.className='archival'
   img.loading='lazy'
-  canvas.before(img)
+  caption.before(img)
   const zoom=document.createElement('button')
   zoom.className='zoom'
   zoom.textContent='⛶'
   frame.append(zoom)
-  frame.after(picker)
+  if(albums[i].length>1)frame.after(picker)
   let current
   function select(key){
    current=key
    const item=collection[key]
-   canvas.hidden=!!item
-   img.hidden=!item
-   if(item){
-    img.src=new URL(`./public/archive/${key}.jpg`,import.meta.url).href
-    img.alt=item[0]
-    img.dataset.key=key
-   }
-   caption.textContent=item?item[1]:original
-   zoom.setAttribute('aria-label','Увеличить · '+(item?item[0]:original))
+   img.src=new URL(`./public/archive/${key}.jpg`,import.meta.url).href
+   img.alt=item[0]
+   img.dataset.key=key
+   caption.textContent=item[1]
+   zoom.setAttribute('aria-label','Увеличить · '+item[0])
    for(const b of picker.children)b.ariaPressed=String(b.dataset.key===key)
-   animate()
+
   }
-  for(const key of [...albums[i],'scene']){
+  for(const key of albums[i]){
    const b=document.createElement('button')
    b.dataset.key=key
-   b.textContent=({herzen:'Герцен',nikolay:'Огарёв',editors:'Вдвоём',ge:'Н. Ге',scene:'Сцена'})[key]||'Скан'
+   b.textContent=({herzen:'Герцен',nikolay:'Огарёв',editors:'Вдвоём',ge:'Н. Ге'})[key]||'Скан'
    b.onclick=()=>{select(key);play('paper')}
    picker.append(b)
   }
   select(albums[i][0])
-  img.onclick=canvas.onclick=zoom.onclick=()=>{
-   if(!canvas.hidden){
-    viewer.classList.remove('scanning')
-    enlarged.dataset.year=canvas.dataset.year
-    enlarged.frame=null
-    bar.querySelector('strong').textContent=original
-    viewer.showModal()
-    animate()
-   }else open(current)
-  }
+  img.onclick=zoom.onclick=()=>open(current)
  })
- const cover=document.querySelector('.cover')
- const change=document.querySelector('.changeCover')
- function swap(mode){
-  cover.classList.toggle('collage',mode)
-  change.textContent=mode?'Обложка 1/2 · Город →':'Обложка 2/2 · Архив →'
- }
- let first=true
- try{first=localStorage.getItem('cover')!=='city'}catch{}
- swap(first)
- change.onclick=()=>{
-  const mode=!cover.classList.contains('collage')
-  swap(mode)
-  try{localStorage.setItem('cover',mode?'archive':'city')}catch{}
-  play('paper')
- }
  document.querySelectorAll('.cuttings button').forEach(b=>b.onclick=()=>open(b.dataset.key))
 }

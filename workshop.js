@@ -127,7 +127,7 @@ export function workshop(){
   $('#testimony').textContent=papers[i][1]
   file.textContent=papers[i][2]
  }
- tabs.forEach((b,i)=>b.onclick=()=>{read(i);play('paper')})
+ tabs.forEach((b,i)=>b.onclick=()=>read(i))
  read(0)
  const verdict=$('#task1859 textarea')
  verdict.oninput=compose

@@ -1,4 +1,3 @@
-import {play} from './sound.js'
 export const routeSources=[
  ['История русской журналистики XVIII–XIX веков','Способы доставки и распространители · с. 246','https://www.bsu.ru/content/page/1415/hec/ff/zapadov.pdf#page=246'],
  ['Natural Earth · Land 1:50m','Береговая линия карты · общественное достояние','https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/']
@@ -39,7 +38,7 @@ export function routeMap(task){
   if(!document.documentElement.classList.contains('still'))line.animate([{strokeDashoffset:64},{strokeDashoffset:0}],{duration:760})
  }
  slider.oninput=()=>show(slider.value)
- tabs.forEach((b,i)=>b.onclick=()=>{show(i);play('paper')})
+ tabs.forEach((b,i)=>b.onclick=()=>show(i))
  pins.forEach((b,i)=>b.onclick=()=>show(slider.value,i))
  show(0)
 }

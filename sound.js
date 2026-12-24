@@ -1,12 +1,11 @@
 // Local CC0 recordings. No network request is needed after loading the page.
 const toggle=document.querySelector('#sound')
 const playing=new Set()
-let enabled=true, ready=false, flip=0
+let enabled=true, ready=false
 try{enabled=localStorage.getItem('bureau-audio')!=='off'}catch{}
 const samples={}
 for(const [id,file,volume] of [
- ['key','key.mp3',.28],['seal','seal.mp3',.65],
- ['paper0','paper1.ogg',.14],['paper1','paper2.ogg',.26]
+ ['key','key.mp3',.28],['seal','seal.mp3',.65]
 ]){
  const pool=Array.from({length:id==='key'?4:1},()=>{
   const sound=new Audio(new URL(`./public/sounds/${file}`,import.meta.url).href)
@@ -24,7 +23,6 @@ function sync(){
 sync()
 export function play(id){
  if(!enabled||!ready||document.hidden)return
- if(id==='paper')id+=flip++%2
  const pool=samples[id]
  const sound=pool.shift()
  pool.push(sound)

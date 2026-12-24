@@ -1,4 +1,3 @@
-import {play} from './sound.js'
 export const collection={
  herzen:['Александр Герцен','Фотограф Сергей Левицкий · 1860-е','Gertsen_1860x_by_Levitsky.jpg'],
  nikolay:['Николай Огарёв','Портрет молодого Огарёва · автор неизвестен','Nikolay_Ogarev.jpg'],
@@ -61,7 +60,7 @@ export function installGallery(viewer){
    const b=document.createElement('button')
    b.dataset.key=key
    b.textContent=({herzen:'Герцен',nikolay:'Огарёв',editors:'Вдвоём',ge:'Н. Ге'})[key]||'Скан'
-   b.onclick=()=>{select(key);play('paper')}
+   b.onclick=()=>select(key)
    picker.append(b)
   }
   select(albums[i][0])

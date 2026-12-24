@@ -4,7 +4,6 @@ import {routeSources} from './routes.js'
 import {references,chapters,jobs} from './report.js'
 import {pressPhoto} from './print-art.js'
 import {motion} from './motion.js'
-import {play} from './sound.js'
 import {workshop} from './workshop.js'
 const $=s=>document.querySelector(s)
 const k=[102,108,120,112,120,108,102,102,102]
@@ -22,7 +21,6 @@ const sources=[
 ...credits,
 ['yottasounds · CC0','Клавиша пишущей машинки','https://freesound.org/people/yottasounds/sounds/380138/'],
 ['eddies2000 · CC0','Штамп, фрагмент записи','https://freesound.org/people/eddies2000/sounds/448474/'],
-['Kenney RPG Audio · CC0','Шелест страниц, Book Flip 1 и 2','https://github.com/Boyquotes/kenney-rpg-audio-for-godot'],
 ['Papers, Please · Lucas Pope','Визуальные референсы проекта','https://papersplea.se/']]
 const ref=i=>`<a href="${sources[i][2]}" target="_blank" rel="noopener">${sources[i][0]} ↗</a>`
 chapters.forEach(([date,place,title,body,refs],i)=>{
@@ -69,7 +67,6 @@ document.querySelectorAll('[data-show]').forEach(btn=>btn.onclick=()=>{
 })
 modal.onclick=e=>{if(e.target===modal||e.target.closest('button,a'))modal.close()}
 const links=[...document.querySelectorAll('.timeline a')]
-let previous=-1, pageTimer
 function update(){
  animate()
  const distance=document.documentElement.scrollHeight-innerHeight
@@ -77,11 +74,6 @@ function update(){
  if(matchMedia('print').matches)return
  let active=-1
  links.forEach((a,i)=>{if($(a.hash).getBoundingClientRect().top<innerHeight*.45)active=i})
- if(active!==previous){
-  previous=active
-  clearTimeout(pageTimer)
-  if(active>=0)pageTimer=setTimeout(()=>play('paper'),160)
- }
  links.forEach((a,i)=>{
   a.classList.toggle('active',active===i)
   a.classList.toggle('passed',i<active)

@@ -72,7 +72,66 @@ export function workshop(){
  open('bell')
 }
 
+function manuscript(){
+ const refs=document.querySelector('#chapter1 .refs')
+ refs.insertAdjacentHTML('beforebegin',`<aside id="task1853"><small>Редакционная практика · 1853</small>
+ <h3>Вы принимаете рукопись</h3><div class="help">Нажмите на штамп или перетащите его на письмо.</div>
+ <div class="document" id="permit"><small>Вымышленное письмо · Россия</small><h3>О крепостном праве</h3>Прошу напечатать мои записки о жизни в имении. В России их не пропустили. Прошу не называть моего имени.<div class="stampSpace"><span>Место для печати</span><b></b></div></div>
+ <div class="tools"><button class="tool allow">В печать</button><button class="tool deny">Отложить</button></div><output aria-live="polite"></output></aside>`)
+ const seal=document.querySelector('#task1853 output')
+ const permit=document.querySelector('#permit')
+ function stamp(btn,x,y){
+  play('seal')
+  const ink=permit.querySelector('b')
+  const allow=btn.classList.contains('allow')
+  ink.className=allow?'allow':'deny'
+  ink.textContent=btn.textContent
+  const area=permit.getBoundingClientRect()
+  const clamp=(n,limit,margin)=>Math.max(margin,Math.min(limit-margin,n))
+  ink.style.left=clamp(x-area.left,area.width,ink.offsetWidth/2+8)/area.width*100+'%'
+  ink.style.top=clamp(y-area.top,area.height,35)/area.height*100+'%'
+  void ink.offsetWidth
+  ink.classList.add('impact')
+  const decision=allow?'Рукопись о крепостном праве принята без подписи.':'Редакция отложила рукопись о крепостном праве.'
+  seal.textContent=decision+(allow?' Печатать можно. Осталось безопасно доставить листки в Россию.':' Даже свободная типография решает, что печатать. Издатель может сначала запросить подробности.')
+ }
+ for(const btn of document.querySelectorAll('.tool')){
+  let start,ghost
+  btn.onpointerdown=e=>{
+   if(e.button!==0)return
+   start=[e.clientX,e.clientY]
+   btn.setPointerCapture(e.pointerId)
+  }
+  btn.onpointermove=e=>{
+   if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])<5)return
+   if(!ghost){
+    ghost=btn.cloneNode(true)
+    ghost.classList.add('ghost')
+    ghost.tabIndex=-1
+    btn.parentElement.append(ghost)
+   }
+   ghost.style.left=e.clientX+'px'
+   ghost.style.top=e.clientY+'px'
+  }
+  btn.onpointerup=e=>{
+   if(!start)return
+   start=null
+   if(ghost){
+    ghost.remove();ghost=null
+    if(permit.contains(document.elementFromPoint(e.clientX,e.clientY)))stamp(btn,e.clientX,e.clientY)
+   }else btn.click()
+  }
+  btn.onpointercancel=()=>{ghost?.remove();ghost=null;start=null}
+  btn.onclick=e=>{
+   if(e.detail)return
+   const box=permit.getBoundingClientRect()
+   stamp(btn,box.left+box.width*.6,box.bottom-40)
+  }
+ }
+}
+
 export function exhibits(){
+ manuscript()
  const press=document.querySelector('#chapter3 .reading')
  press.children[1].insertAdjacentHTML('afterend',`<aside class="press">
  <h3>Оттиск первого номера</h3>

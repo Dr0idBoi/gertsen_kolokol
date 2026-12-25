@@ -39,6 +39,11 @@ try{
  }
  assert.equal(await page.locator('figure').count(),6)
  assert.equal(await page.locator('article .job,article textarea').count(),0)
+ await page.locator('.tool.allow').dragTo(page.locator('#permit'))
+ assert.equal(await page.innerText('#permit .impact'),'В ПЕЧАТЬ')
+ await page.locator('.tool.deny').tap()
+ assert.equal(await page.innerText('#permit .impact'),'ОТЛОЖИТЬ')
+ assert.match(await page.innerText('#task1853 output'),/отложила/)
  await page.press('.platen input','End')
  assert.match(await page.innerText('.press output'),/шесть пенсов/)
  await page.click('.slips button:nth-child(2)')

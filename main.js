@@ -1,8 +1,8 @@
 import {passage,panoramas} from './panorama.js'
 import {installGallery,credits} from './collection.js'
-import {routeSources} from './routes.js'
-import {references,chapters,jobs} from './report.js'
-import {pressPhoto} from './print-art.js'
+import {routeSources,routeMap} from './routes.js'
+import {references,chapters} from './report.js'
+import './sound.js'
 import {motion} from './motion.js'
 import {workshop} from './workshop.js'
 const $=s=>document.querySelector(s)
@@ -29,15 +29,15 @@ chapters.forEach(([date,place,title,body,refs],i)=>{
  $('#story').insertAdjacentHTML('beforeend',`<article id="${id}"><div class="paper"><div class="folio">
  <div class="meta">Дело № 0${i+1} / ${place}<strong>${date}</strong></div>
  <h2>${title}</h2>
- <figure><figcaption></figcaption></figure><a class="job" href="#task${date}">${jobs[i]} ↓</a></div><div class="reading">
+ <figure><figcaption></figcaption></figure></div><div class="reading">
  <p>${body.split('\n\n').join('</p><p>')}</p>
- <aside id="task${date}"></aside>
+ ${i===3?'<details id="delivery"><summary>Карта доставки «Колокола»</summary></details>':''}
  <div class="refs">${refs.map(ref).join('')}</div>
- ${i<5?`<a class="next" href="#passage${i+1}"><span>Следующее дело · ${chapters[i+1][0]}<br><b>${chapters[i+1][2]}</b></span> ➜</a>`:'<a class="next" href="#top">Вернуться на обложку ↑</a>'}
+ ${i<5?`<a class="next" href="#passage${i+1}"><span>Следующее дело · ${chapters[i+1][0]}<br><b>${chapters[i+1][2]}</b></span> ➜</a>`:'<a class="next" href="#issues">Разобрать первые листы ↓</a>'}
  </div></div></article>${i<5?passage(i):''}`)
 })
 workshop()
-pressPhoto()
+routeMap(document.querySelector('#delivery'))
 const viewer=document.createElement('dialog')
 viewer.className='viewer'
 viewer.innerHTML='<div class="bar"><strong></strong><button aria-label="Закрыть">×</button></div>'
@@ -62,7 +62,7 @@ const modal=$('dialog')
 document.querySelectorAll('[data-show]').forEach(btn=>btn.onclick=()=>{
  const menu=btn.dataset.show==='menu'
  $('.bar strong').textContent=btn.textContent
- $('#list').innerHTML=menu?chapters.map(([year,,title],i)=>`<a href="#chapter${i+1}"><b>${year}</b>${title}</a>`).join(''):sources.map((s,i)=>`<div>${ref(i)}<small>${s[1]}</small></div>`).join('')
+ $('#list').innerHTML=menu?chapters.map(([year,,title],i)=>`<a href="#chapter${i+1}"><b>${year}</b>${title}</a>`).join('')+'<a href="#issues">Разбор первых листов ↓</a>':sources.map((s,i)=>`<div>${ref(i)}<small>${s[1]}</small></div>`).join('')
  modal.showModal()
 })
 modal.onclick=e=>{if(e.target===modal||e.target.closest('button,a'))modal.close()}

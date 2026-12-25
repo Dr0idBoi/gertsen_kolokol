@@ -1,155 +1,73 @@
-import {routeMap} from './routes.js'
+import {collection} from './collection.js'
 import {play} from './sound.js'
+
+const pages={
+ bell:[
+  [30,1,40,11,'Название','Крупные буквы занимают почти всю высоту шапки. Как звон колокола собирает людей, так газета зовёт читателей к публичному разговору.'],
+  [15,12,70,5,'Связь с альманахом','«Прибавочные листы к Полярной звезде». Оба издания выступали за свободу слова и освобождение крестьян. Пока собирали толстую книгу альманаха, газета успевала откликнуться на свежие известия.'],
+  [37,17,26,5,'Девиз','Vivos voco! По-латыни это значит «Зову живых!». Короткий призыв под названием сразу задаёт тон разговора с читателем.'],
+  [33,22,32,9,'Первый лист','1 июля 1857 года. Редакторы называли номер листом. Поначалу «Колокол» выходил ежемесячно, а с февраля 1858 года уже дважды в месяц.'],
+  [1,22,31,9,'Лондонский адрес','Слева напечатан адрес издателя в Лондоне. В России газету приходилось прятать, а здесь можно было открыто указать, куда обращаться за изданием.'],
+  [67,22,32,9,'Цена номера','Под адресами книгопродавцев стоит английская строка «Price six-pence». Один лист стоил шесть пенсов. Сравните с левой частью шапки, где указана периодичность издания.'],
+  [6,32,38,53,'Стихи перед статьёй','Предисловие открывается стихами. Короткие строки сразу выделяются на фоне плотной прозы справа. Так литература, привычная читателю «Полярной звезды», вошла и в политическую газету.'],
+  [50,52,49,7,'Программа редакции','Три строки начинаются словом «освобождение». Речь идёт о свободе слова от цензуры, крестьян от помещиков и податного населения от побоев. Повтор превращает перечень в призыв.'],
+  [50,74,49,12,'Зачем нужна газета','В правой колонке редакторы объясняют, почему одной «Полярной звезды» мало. События сменяют друг друга слишком быстро, чтобы ждать следующей книги.'],
+  [1,86,48,13,'Как читать полосу','Начало предисловия стоит под стихами. Дочитав левую колонку до конца, переведите взгляд наверх вправо. Там продолжается та же фраза о праве говорить.']
+ ],
+ court:[
+  [2,1,96,7,'Помета над заголовком','Английские строки называют лист приложением к The Bell и указывают, что он предназначен для отправки за границу.'],
+  [16,8,68,13,'«Под суд!»','Название звучит как требование. Герцен и Огарёв выносили жалобы на суд общественного мнения. Само появление имени на странице ещё не доказывало вину.'],
+  [29,22,42,12,'Лист первый','1 октября 1859 года. У приложения была своя нумерация. Всего вышло 13 листов, последний датирован 22 апреля 1862 года.'],
+  [2,35,48,9,'Заголовок обвинения','«Дело о преступном сообществе» — так редакция представляет конфликт. Обратите внимание, как оценка в заголовке предшествует самому документу.'],
+  [2,44,48,5,'Голос редакции','Словами «Мы помещаем здесь» издатели обращаются к читателю. Дальше начинается публикация документа.'],
+  [2,49,48,5,'Дата прошения','26 февраля 1858 года. Сравните с датой наверху. Между подачей прошения и его публикацией прошло больше полутора лет.'],
+  [2,54,48,44,'Кто подал жалобу','В первой строке указаны город и занятие просителя. О петербургском купце и портном Егоре Малкове здесь пишут в третьем лице. Сравните с редакционным «мы» выше.'],
+  [51,35,48,63,'Документ в двух колонках','Справа продолжается прошение. Суммы, даты и ссылки на законы позволяют проверить конкретные утверждения. Для полной картины нужен и ответ другой стороны.']
+ ]
+}
+
 export function workshop(){
- const $=s=>document.querySelector(s)
- function task(year,title,help,html){
-  const el=$('#task'+year)
-  el.innerHTML=`<small>Редакционная практика · ${year}</small><h3>${title}</h3><div class="help">${help}</div>${html}<output></output>`
-  return el.querySelector('output')
- }
- const seal=task(1853,'Вы принимаете рукопись','Нажмите на зелёный или красный штамп под письмом. Можно и перетащить штамп прямо на лист.',
- `<div class="document" id="permit"><small>Вымышленное письмо · Россия</small><h3>О крепостном праве</h3>Прошу напечатать мои записки о жизни в имении. В России их не пропустили. Прошу не называть моего имени.<div class="stampSpace"><span>Место для печати</span><b></b></div></div>
- <div class="tools"><button class="tool allow">В печать</button><button class="tool deny">Отложить</button></div>`)
- let decision='Рукопись ждёт решения издателя.'
- const permit=$('#permit')
- function stamp(btn,x,y){
-  play('seal')
-  const ink=permit.querySelector('b')
-  const allow=btn.classList.contains('allow')
-  ink.className=allow?'allow':'deny'
-  ink.textContent=btn.textContent
-  const area=permit.getBoundingClientRect()
-  const clamp=(n,limit,margin)=>Math.max(margin,Math.min(limit-margin,n))
-  ink.style.left=clamp(x-area.left,area.width,ink.offsetWidth/2+8)/area.width*100+'%'
-  ink.style.top=clamp(y-area.top,area.height,35)/area.height*100+'%'
-  void ink.offsetWidth
-  ink.classList.add('impact')
-  decision=allow?'Рукопись о крепостном праве принята без подписи.':'Редакция отложила рукопись о крепостном праве.'
-  seal.textContent=decision+(allow?' Печатать можно. Осталось безопасно доставить листки в Россию.':' Даже свободная типография решает, что печатать. Издатель может сначала запросить подробности.')
-  compose()
- }
- for(const btn of document.querySelectorAll('.tool')){
-  let start,ghost
-  btn.onpointerdown=e=>{
-   if(e.button!==0)return
-   start=[e.clientX,e.clientY]
-   btn.setPointerCapture(e.pointerId)
+ const desk=document.createElement('section')
+ desk.id='issues'
+ desk.innerHTML=`<div class="issueHead">Архив • Читальный зал</div>
+ <h2>Первые листы</h2>
+ <p>Красные точки отмечают заголовки, даты и строки газеты. Нажмите на фрагмент. Карандаш обведёт его, а на полях появится пояснение.</p>
+ <div class="sheets"><div class="facsimile"></div>
+ <div class="marginNote">
+ <div class="switches"><button data-page="bell">Колокол</button><button data-page="court">Под суд!</button></div>
+ <div class="comment" aria-live="polite"></div>
+ <button class="erase">Стереть пометки</button></div></div>`
+ document.querySelector('#story').append(desk)
+ const sheet=desk.querySelector('.facsimile'),note=desk.querySelector('.comment'),erase=desk.querySelector('.erase')
+ const tabs=desk.querySelectorAll('[data-page]')
+ function open(key){
+  tabs.forEach(b=>b.ariaPressed=String(b.dataset.page===key))
+  const [title,date]=collection[key]
+  sheet.innerHTML=`<img src="./public/archive/${key}.jpg" alt="${title} · ${date}">`
+  function explain(title,text){
+   note.scrollTop=0
+   note.innerHTML=`<strong>${title}</strong> <span>${text}</span>`
   }
-  btn.onpointermove=e=>{
-   if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])<5)return
-   if(!ghost){
-    ghost=btn.cloneNode(true)
-    ghost.classList.add('ghost')
-    ghost.tabIndex=-1
-    btn.parentElement.append(ghost)
+  erase.onclick=()=>open(key)
+  erase.disabled=true
+  explain(title,date)
+  pages[key].forEach(([x,y,w,h,label,info])=>{
+   const b=document.createElement('button')
+   b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`
+   b.setAttribute('aria-label',label)
+   b.ariaPressed='false'
+   b.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M75 6 C32 -6 1 11 2 53 S41 104 70 93 S111 23 78 9 Q65 1 45 4"/></svg>'
+   b.onclick=()=>{
+    sheet.querySelector('.current')?.classList.remove('current')
+    b.classList.add('current')
+    b.ariaPressed='true'
+    erase.disabled=false
+    explain(label,info)
+    play('key')
    }
-   ghost.style.left=e.clientX+'px'
-   ghost.style.top=e.clientY+'px'
-  }
-  btn.onpointerup=e=>{
-   if(!start)return
-   start=null
-   if(ghost){
-    ghost.remove();ghost=null
-    if(permit.contains(document.elementFromPoint(e.clientX,e.clientY)))stamp(btn,e.clientX,e.clientY)
-   }else btn.click()
-  }
-  btn.onpointercancel=()=>{ghost?.remove();ghost=null;start=null}
-  btn.onclick=e=>{
-   if(e.detail)return
-   const box=permit.getBoundingClientRect()
-   stamp(btn,box.left+box.width*.6,box.bottom-40)
-  }
- }
- const original='Пять профилей на обложке «Полярной звезды»'
- const edit=task(1855,'Подпись к обложке','Напишите для современного читателя подпись к альманаху. Почему Герцен выбрал старое название? Можно взять за основу один из вариантов.',
- `<div class="document"><small>Лондон · 1855 · реконструкция</small><h3>Полярная звезда</h3>Пестель · Рылеев · Муравьёв-Апостол · Бестужев-Рюмин · Каховский</div><label>Ваша подпись<textarea rows="3" maxlength="120">${original}</textarea></label><button>О пяти профилях</button><button class="short">О названии</button>`)
- const headline=$('#task1855 textarea')
- function revise(){
-  edit.textContent=headline.value.length+' / 120 · Подпись попадёт в итоговый спецвыпуск.'
-  compose()
- }
- headline.oninput=revise
- $('#task1855 button').onclick=()=>{headline.value='На обложке «Полярной звезды» — пять казнённых декабристов.';revise()}
- $('.short').onclick=()=>{headline.value='Герцен возродил название альманаха Рылеева и Бестужева в память о декабристах.';revise()}
- const words='Наш корреспондент Иван Петров из Углича сообщает, что помещик приказал высечь дворового человека.'.split(' ')
- const cuts=task(1857,'Сохраните источник в тайне','Проведите по имени, фамилии и городу корреспондента. Нажмите повторно, чтобы открыть слово. Оставьте читателю суть сообщения.',
- `<div class="document"><small>Вымышленная заметка</small><h3>Письмо в «Колокол»</h3><div class="words">${words.map((w,i)=>`<button data-index="${i}" aria-pressed="false">${w}</button>`).join(' ')}</div></div>
- <button class="example">Показать пример</button><button class="clear">Восстановить</button>`)
- const tokens=[...document.querySelectorAll('.words button')]
- function redact(){
-  const count=tokens.filter(b=>b.ariaPressed==='true').length
-  cuts.textContent=[2,3,4,5].some(i=>tokens[i].ariaPressed!=='true')?'Проверьте, остались ли в тексте имя, фамилия или место жительства.':tokens.slice(6).some(b=>b.ariaPressed==='true')?'Данные скрыты. Проверьте, сохранился ли смысл жалобы.':'Имя и город скрыты. Проверьте, что смысл жалобы сохранился.'
-  if(count){
-   const visible=document.createElement('div')
-   visible.className='proof'
-   visible.textContent=tokens.filter(b=>b.ariaPressed!=='true').map(b=>b.textContent).join(' ')
-   if(visible.textContent)cuts.append(visible)
-  }
-  compose()
- }
- const pad=$('.words')
- let paint,last
- function draw(e){
-  const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-index]')
-  if(!b||paint==null)return
-  const n=+b.dataset.index
-  for(let i=Math.min(last,n);i<=Math.max(last,n);i++)tokens[i].ariaPressed=paint
-  last=n;redact()
- }
- pad.onpointerdown=e=>{
-  if(!e.target.dataset.index||e.button!==0)return
-  pad.setPointerCapture(e.pointerId)
-  paint=String(e.target.ariaPressed!=='true')
-  last=+e.target.dataset.index
-  draw(e)
- }
- pad.onpointermove=draw
- pad.onlostpointercapture=()=>paint=null
- tokens.forEach(b=>b.onclick=e=>{if(!e.detail){b.ariaPressed=String(b.ariaPressed!=='true');redact()}})
- function preset(example){
-  tokens.forEach((b,i)=>b.ariaPressed=String(example&&i>=2&&i<=5))
-  redact()
- }
- $('.example').onclick=()=>preset(true)
- $('.clear').onclick=()=>preset(false)
- routeMap(task)
- const file=task(1859,'Прочитайте обе стороны','Откройте жалобу, документ и ответ. Затем напишите заголовок. Как сообщить о жалобе, не выдав обвинение за доказанный факт?',
- `<div class="events"><button>Жалоба</button><button>Документ</button><button>Ответ</button></div><div class="document"><small>Вымышленное дело · учебный разбор</small><h3></h3><div id="testimony"></div></div><label>Ваш заголовок для «Под суд!»<textarea rows="3" maxlength="110" placeholder="Крестьяне сообщают…"></textarea></label>`)
- const papers=[
- ['Письмо из деревни','Мы собрали деньги на починку моста и передали их старосте. Прошло полгода, мост разрушен. Думаем, староста оставил деньги себе.','В письме есть обвинение. Какие сведения можно проверить по бумагам?'],
- ['Расписка старосты','Получено от сельского общества на покупку леса для моста 35 рублей. Подпись старосты.','Расписка подтверждает получение денег. Она не показывает, куда они потрачены.'],
- ['Возражение старосты','Лес заказан у купца, деньги отданы ему вперёд. Сплав отложили до весны. Обещаю представить счёт.','Ответ оспаривает обвинение. Счёта пока нет. В заголовке можно сообщить о споре, а для проверки запросить подтверждение у купца.']]
- const tabs=[...document.querySelectorAll('#task1859 button')]
- function read(i){
-  tabs.forEach((b,j)=>b.ariaPressed=String(i===j))
-  $('#task1859 .document h3').textContent=papers[i][0]
-  $('#testimony').textContent=papers[i][1]
-  file.textContent=papers[i][2]
- }
- tabs.forEach((b,i)=>b.onclick=()=>read(i))
- read(0)
- const verdict=$('#task1859 textarea')
- verdict.oninput=compose
- task(1867,'Выпустите свою газету','Это учебный спецвыпуск по мотивам шести глав. Дайте газете название. Если вернуться к заданиям и изменить правки, полоса обновится.',
- `<label>Название издания<input type="text" value="Герцен и «Колокол»" maxlength="36"></label>
- <div class="document edition"><small>Учебный спецвыпуск · 1853–1867</small><h3></h3><div class="columns"></div></div><button>Печать / PDF</button>`)
- const name=$('#task1867 input')
- function compose(){
-  $('.edition h3').textContent=name.value.trim()||'Без названия'
-  const columns=$('.columns')
-  columns.replaceChildren()
-  const texts=['Герцен открыл в Лондоне Вольную русскую типографию. '+decision,headline.value.trim()||'Заголовок снят.',tokens.map(b=>b.ariaPressed==='true'?'█'.repeat(Math.min(7,b.textContent.length)):b.textContent).join(' '),'Письма из России → лондонская типография → тайный ввоз → читатели в России.','«Под суд!» печатает частные жалобы и даёт место возражениям. '+verdict.value.trim(),'В Женеве завершился выпуск русскоязычного «Колокола». Присланные из России письма за десять лет стали основой публичного разговора.']
-  texts.forEach((t,i)=>{
-   const section=document.createElement('section')
-   const year=document.createElement('a')
-   year.href='#chapter'+(i+1)
-   year.textContent=['1853','1855','1857','1858','1859','1867'][i]
-   section.append(year,t)
-   columns.append(section)
+   sheet.append(b)
   })
  }
- name.oninput=compose
- $('#task1867 button').onclick=()=>window.print()
- revise();preset(false)
+ tabs.forEach(b=>b.onclick=()=>open(b.dataset.page))
+ open('bell')
 }

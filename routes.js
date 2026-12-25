@@ -14,14 +14,15 @@ const routes=[
  ['В России','M536 49 Q623 67 639 150 Q630 210 661 247','Номера переходили из рук в руки. В Москве их размножали, в Воронеже переписывали. Линия соединяет известные места чтения, порядок передачи между ними условный.'],
  ['Ответ','M639 150 C510 88 336 327 110 252','В обратную сторону шли письма и документы. Например, 9 мая 1858 года Юрий Самарин написал Герцену из Москвы. Сведения и возражения снова попадали к редакторам.']
 ]
-export function routeMap(task){
- const output=task(1858,'Как доставляли «Колокол»','Выберите путь, затем нажмите на город. Линии показывают возможные направления доставки и переписки, а не маршрут одного номера.',
- `<div class="paths">${routes.map(([name])=>'<button>'+name+'</button>').join('')}</div>
+export function routeMap(details){
+ details.insertAdjacentHTML('beforeend',`<aside><p>Нажмите на город или путь. Линии показывают возможные направления доставки и переписки, а не маршрут одного номера.</p>
+ <div class="paths">${routes.map(([name])=>'<button>'+name+'</button>').join('')}</div>
  <div class="atlas"><svg viewBox="0 0 798 456" aria-hidden="true">
  <defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path fill="#99251e" d="M0 0L5 2.5L0 5Z"/></marker></defs>
  <path class="track" marker-end="url(#arrow)"/><text x="312" y="130">Балтика</text><text x="286" y="379">ЕВРОПА</text></svg>
  ${cities.map(([name,x,y])=>`<button style="left:${x/7.98}%;top:${y/4.56}%"><span>${name}</span></button>`).join('')}</div>
- <label>Этап пути <b id="step"></b><input type="range" min="0" max="3" value="0"></label>`)
+ <label>Этап пути <b id="step"></b><input type="range" min="0" max="3" value="0"></label><output></output></aside>`)
+ const output=details.querySelector("output")
  const root=output.parentElement
  output.setAttribute('aria-live','polite')
  const slider=root.querySelector('input'),line=root.querySelector('.track')

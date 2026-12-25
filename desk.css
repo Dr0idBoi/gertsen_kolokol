@@ -74,11 +74,7 @@ aside label{margin-top:10px}
  @keyframes punch{50%{transform:translateY(3px)}}
  #permit:has(.impact){animation:punch .25s steps(5)}
 }
-@media print{
- #chapter6 .paper,.reading{display:block;padding:0;background:white;box-shadow:none}
- #chapter6 .paper>.reading{display:block}
- .reading:before,.reading>:not(#task1867){display:none}
-}
+
 .stampSpace span{display:inline-block;font:13px 'IBM Plex Mono';margin-top:16px;border:1px dashed;padding:8px;color:#786950}
 .stampSpace:has(.impact) span{visibility:hidden}
 .proof{font:18px/1.45 'IBM Plex Serif';border-top:1px dashed;padding-top:10px;margin-top:12px}
@@ -89,4 +85,3 @@ figure canvas{cursor:zoom-in}
 .viewer{width:min(94vw,1500px);background:#201f20}
 .viewer .bar{font:600 16px 'IBM Plex Mono';text-transform:none;gap:12px}
 .viewer canvas{display:block;width:100%;image-rendering:pixelated}
-@media print{#chapter6 .paper>.reading{display:block!important}}

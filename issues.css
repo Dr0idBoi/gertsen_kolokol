@@ -1,0 +1,41 @@
+#delivery summary{cursor:pointer;text-decoration:underline;color:#84281c}
+#issues{width:min(1120px,94%);margin:60px auto 0;color:var(--paper)}
+.issueHead{font:12px var(--pixel);color:#ffa889}
+#issues h2{margin:18px 0}
+#issues>p{max-width:760px;line-height:1.55}
+.sheets{display:grid;grid-template-columns:2fr 1fr;gap:26px;align-items:start}
+.facsimile{position:relative;background:#efdfbb;box-shadow:4px 5px #9d8b6a,8px 10px #201916}
+.facsimile img{width:100%;display:block;mix-blend-mode:multiply}
+.facsimile button{position:absolute;cursor:crosshair;scroll-margin-top:calc(var(--head) + var(--rail) + 190px)}
+.facsimile button:before{content:'';position:absolute;left:2%;top:50%;width:7px;height:7px;border-radius:50%;background:#a52414;box-shadow:0 0 0 2px #f7e3b7}
+.facsimile button[aria-pressed=true]:before{display:none}
+.facsimile button:is(:hover,:focus-visible){background:#eeb34040}
+.facsimile svg{display:block;width:100%;height:100%;overflow:visible;opacity:0}
+.facsimile [aria-pressed=true] svg{opacity:.52}
+.facsimile button.current svg{opacity:1}
+.facsimile path{fill:none;stroke:#c42310;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round}
+html:not(.still) .current path{animation:pencil .48s ease-out}
+@keyframes pencil{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.marginNote{position:sticky;top:calc(var(--head) + var(--rail) + 10px);background:#eddfc2;color:var(--ink);box-shadow:5px 5px #231d1b;z-index:1}
+.switches{display:flex}
+.switches button{flex:1;padding:13px 0;background:#292629;color:var(--paper);font-weight:bold}
+.switches [aria-pressed=true]{background:#962e20;color:white}
+.comment{padding:22px;font:18px/1.48 'IBM Plex Serif',serif}
+.comment strong{display:block;color:#852218;margin-bottom:8px}
+.erase{margin:0 20px 16px;text-decoration:underline;font-size:14px}
+.erase:disabled{opacity:.5;cursor:default}
+@media(max-width:760px){
+ .sheets{display:flex;flex-direction:column-reverse;gap:12px;align-items:stretch}
+ .marginNote{top:calc(var(--head) + var(--rail));display:grid;grid-template-columns:2fr 1fr}
+ .comment{grid-column:1/-1;padding:9px;font-size:15px;line-height:1.3;height:min(10em,28vh);overflow:auto}
+ .comment strong{display:inline}
+ .switches button{font-size:14px;padding:10px 0}
+ .erase{grid-area:1/2;margin:0;font-size:12px}
+}
+@media print{
+ header,footer,.timeline,.next,#delivery,.marginNote,#issues>p{display:none}
+ body,main,#story,.paper,#issues{background:white;color:black;box-shadow:none}
+ .sheets{display:block}
+ .facsimile{width:75%}
+ .facsimile button:before{display:none}
+}

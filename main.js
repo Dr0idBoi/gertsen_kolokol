@@ -4,7 +4,7 @@ import {routeSources,routeMap} from './routes.js'
 import {references,chapters} from './report.js'
 import './sound.js'
 import {motion} from './motion.js'
-import {workshop} from './workshop.js'
+import {workshop,exhibits} from './workshop.js'
 const $=s=>document.querySelector(s)
 const k=[102,108,120,112,120,108,102,102,102]
 const o=[60,126,102,102,102,102,102,126,60]
@@ -31,12 +31,13 @@ chapters.forEach(([date,place,title,body,refs],i)=>{
  <h2>${title}</h2>
  <figure><figcaption></figcaption></figure></div><div class="reading">
  <p>${body.split('\n\n').join('</p><p>')}</p>
- ${i===3?'<details id="delivery"><summary>Карта доставки «Колокола»</summary></details>':''}
+ ${i===3?'<div id="delivery"></div>':''}
  <div class="refs">${refs.map(ref).join('')}</div>
  ${i<5?`<a class="next" href="#passage${i+1}"><span>Следующее дело · ${chapters[i+1][0]}<br><b>${chapters[i+1][2]}</b></span> ➜</a>`:'<a class="next" href="#issues">Разобрать первые листы ↓</a>'}
  </div></div></article>${i<5?passage(i):''}`)
 })
 workshop()
+exhibits()
 routeMap(document.querySelector('#delivery'))
 const viewer=document.createElement('dialog')
 viewer.className='viewer'

@@ -71,3 +71,44 @@ export function workshop(){
  tabs.forEach(b=>b.onclick=()=>open(b.dataset.page))
  open('bell')
 }
+
+export function exhibits(){
+ const press=document.querySelector('#chapter3 .reading')
+ press.children[1].insertAdjacentHTML('afterend',`<aside class="press">
+ <h3>Оттиск первого номера</h3>
+ <div class="help">Проведите валиком вправо до края листа. Под ним появится шапка «Колокола».</div>
+ <div class="platen"><img src="./public/archive/bell.jpg" alt="Шапка первого листа «Колокола»">
+ <i></i><input aria-label="Положение печатного валика" type="range" min="0" max="100" value="15"></div>
+ <output aria-live="polite"></output></aside>`)
+ const roller=press.querySelector('input'),caption=press.querySelector('output')
+ function print(){
+  const n=+roller.value
+  roller.parentElement.style.setProperty('--inked',n+'%')
+  const text=n<48?'Слева указано, как часто выходит газета. В июле 1857 года редакция обещала один выпуск в месяц.':
+   n<88?'Под названием видно «Прибавочные листы к Полярной звезде». Газета продолжала программу альманаха, но позволяла быстрее отвечать на письма.':
+   'Лондон, 1 июля 1857 года. Справа напечатана цена одного листа — шесть пенсов. В середине стоит латинский призыв Vivos voco! — «Зову живых!»'
+  if(caption.textContent!==text)caption.textContent=text
+ }
+ roller.oninput=print
+ roller.onchange=()=>{if(+roller.value===100)play('seal')}
+ print()
+
+ const records=[
+  ['26.02.1858','Петербург','Прошение Егора Малкова','Купец и портной Егор Малков подал прошение в Сенат. Дата сохранилась в заголовке документа, который позднее напечатали в Лондоне.','Дата составления документа не говорит о том, когда его получили издатели.'],
+  ['01.08.1859','«Колокол» · № 49','Объявление в отделе «Смесь»','Искандер и Николай Огарёв объявили о новом приложении для частных дел. Они обещали напечатать возражение, если корреспондент ошибётся.','Объявление объясняет правила будущего приложения. Имя Искандер — псевдоним Герцена.'],
+  ['01.10.1859','«Под суд!» · № 1','Жалоба выходит в печать','В первом листе приложения читатели увидели прошение Малкова. Между подачей жалобы и публикацией прошло больше полутора лет.','Заголовок уже говорит о «преступном сообществе». Сам документ передаёт позицию заявителя. Чтобы оценить обвинение, нужен и ответ другой стороны.']
+ ]
+ document.querySelector('#chapter5 .reading').children[2].insertAdjacentHTML('afterend',`<aside class="casebook">
+ <h3>Дело Малкова</h3><div class="help">Откройте закладки по датам и проследите, как частная жалоба стала газетным материалом.</div>
+ <div class="slips">${records.map(([day])=>'<button>'+day+'</button>').join('')}</div>
+ <div class="fileLeaf" aria-live="polite"></div></aside>`)
+ const leaf=document.querySelector('.fileLeaf'),tabs=document.querySelectorAll('.slips button')
+ function show(i){
+  const [,source,title,body,note]=records[i]
+  tabs.forEach((b,j)=>b.ariaPressed=String(i===j))
+  leaf.innerHTML=`<small>Лист 0${i+1} / ${source}</small><h4>${title}</h4>${body}<div>${note}</div>`
+  if(!document.documentElement.classList.contains('still'))leaf.animate([{transform:'translateY(8px) rotate(-1deg)',opacity:.6},{transform:'none',opacity:1}],{duration:270})
+ }
+ tabs.forEach((b,i)=>b.onclick=()=>{show(i);play('key')})
+ show(0)
+}
